@@ -1,0 +1,14 @@
+.git
+.github
+.pytest_cache
+**/__pycache__
+**/*.py[cod]
+.env
+.venv
+venv
+agent-docs
+demo-video/node_modules
+demo-video/out
+demo-video/vo-source
+demo-video/public/vo
+demo-video/.remotion

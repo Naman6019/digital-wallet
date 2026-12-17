@@ -1,0 +1,41 @@
+{
+  "name": "digital-wallet-demo-video",
+  "version": "1.0.0",
+  "description": "Remotion demo video for the Digital Wallet double-entry ledger backend",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.542",
+    "@remotion/google-fonts": "4.0.542",
+    "@remotion/media": "4.0.542",
+    "@remotion/transitions": "4.0.542",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.542"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.542",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.12.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "timing": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/timing-table.ts",
+    "render": "remotion render DigitalWalletDemo out/digital-wallet-demo.mp4",
+    "render:silent": "remotion render DigitalWalletDemo out/digital-wallet-demo-silent.mp4",
+    "still": "remotion still DigitalWalletDemo out/poster.png --frame=90",
+    "build": "remotion bundle",
+    "lint": "eslint src && tsc",
+    "upgrade": "remotion upgrade"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
