@@ -59,7 +59,7 @@ off any reveal (the finished scene simply holds longer).
 ### 7. `outro` — 4:21.0 (21.2 s) · 41 words
 > All twenty-one tests pass — including the twenty-round stampede, parallel idempotency, ten-thousand-transfer corruption detection, and prompt injection. Everything is on GitHub: `docker compose up`, and the docs cover the schema, isolation lab, and one-million-row query plans. Thanks for watching.
 
-*On screen: `21 passed`; repo `github.com/namanmanocha19/digital-wallet`; docs, seed counts, closing lockup.*
+*On screen: `21 passed`; repo `github.com/Naman6019/digital-wallet`; docs, seed counts, closing lockup.*
 
 ---
 

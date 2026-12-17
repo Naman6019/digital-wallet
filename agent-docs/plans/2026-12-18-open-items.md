@@ -27,7 +27,7 @@ Date: 2026-12-18
 - R1: accepted after diff review. Full pytest 21 passed on the existing DB and on a fresh scratch DB (`dw_ci_sim`, created/dropped); seed rerun stable; fraud overhead +1.100 ms (3.613 ms -> 4.713 ms); EXPLAIN confirms both new partial indexes are used. Handoff: `agent-docs/handoff/2026-12-18-fraud-rules-and-hardening.md` (ignored).
 - Docs updated: `README.md` section 6 / migrations / seed notes, `docs/schema.md` index table, `docs/demo_script.md` Flow 3 + test count.
 - Final verification: `docker compose up -d --build` healthy (api, worker, postgres); live API smoke confirmed new-payee FLAG (201), amount-spike HOLD (202, no balance change), RELEASE (200).
-- Git: repo `https://github.com/namanmanocha19/digital-wallet`, branch `main`; GitHub Actions CI run 50139566332 succeeded.
+- Git: repo `https://github.com/Naman6019/digital-wallet` (personal account; originally pushed to the work account by mistake and moved), branch `main`; GitHub Actions CI succeeded.
 - Left intentionally: 5-minute demo video (user deferred).
 
 ---

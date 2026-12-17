@@ -96,7 +96,7 @@ export const SceneShell: React.FC<{
           letterSpacing: 0.2,
         }}
       >
-        github.com/namanmanocha19/digital-wallet
+        github.com/Naman6019/digital-wallet
       </div>
 
       <div

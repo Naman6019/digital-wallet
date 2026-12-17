@@ -153,7 +153,7 @@ export const OutroScene: React.FC = () => {
                   overflowWrap: "anywhere",
                 }}
               >
-                github.com/namanmanocha19/digital-wallet
+                github.com/Naman6019/digital-wallet
               </div>
 
               <div style={{ height: 1, background: C.border, margin: "22px 0" }} />
