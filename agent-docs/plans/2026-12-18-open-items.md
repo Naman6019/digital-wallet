@@ -69,3 +69,8 @@ Date: 2026-12-18
 - Processed voiceover (`public/vo/*.m4a`, 5.0 MB) and `src/voiceoverClips.ts` are now tracked so a fresh clone runs `npm run render` with voiceover; raw `vo-source/` stays ignored. `VOICEOVER.md`, `demo-video/README.md`, root `README.md` updated.
 - Final render: `npm run render` -> `demo-video/out/digital-wallet-demo.mp4` (25.2 MB) — ffprobe: video h264 1920x1080 30 fps, **8466 frames**, 282.219 s; audio aac 48 kHz stereo (317 kbps), mean -19.1 dB / max -5.2 dB (no clipping). Frames extracted at 125 s and 175 s confirm synced content. Stale pre-sync silent MP4 removed; regenerate with `npm run render:silent` if needed.
 - Voiceover sync pass done (main agent; not delegated): seven scene files edited, `timing.ts` floors updated, `public/vo/*.m4a` + `voiceoverClips.ts` tracked so fresh clones render with voiceover; `vo-source/` stays ignored.
+
+## Repo moved to the personal GitHub account (2026-12-18)
+
+- The first push went to the work account by mistake. Active `gh` account switched to `Naman6019`; new public repo created at `https://github.com/Naman6019/digital-wallet`; `origin` now points there; `main` pushed (commit 4301239); CI run 50162763650 succeeded. Work-account repo left untouched for the user to delete.
+- On-screen repo URLs in `SceneShell` footer and `OutroScene` card, plus `VOICEOVER.md`, changed to `github.com/Naman6019/digital-wallet`; final video re-rendered from the updated source.
