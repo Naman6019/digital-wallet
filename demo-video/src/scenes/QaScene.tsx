@@ -156,8 +156,8 @@ export const QaScene: React.FC = () => {
             "1",
             "LLM → JSON INTENT",
             C.cyan,
-            28,
-            <JsonView value={intent} at={44} fontSize={18} lineHeight={1.5} />,
+            226,
+            <JsonView value={intent} at={238} fontSize={18} lineHeight={1.5} />,
           )}
           <div style={{ width: 34, flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <span style={{ color: C.faint, fontSize: 26 }}>→</span>
@@ -166,7 +166,7 @@ export const QaScene: React.FC = () => {
             "2",
             "VALIDATE",
             C.amber,
-            64,
+            344,
             <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.muted, lineHeight: 1.55 }}>
               <div style={{ color: C.text }}>StatementIntent(BaseModel)</div>
               <div style={{ color: C.faint, marginTop: 8 }}>supported types</div>
@@ -188,11 +188,11 @@ export const QaScene: React.FC = () => {
             "3",
             "PARAMETERIZED SQL",
             C.accent,
-            100,
+            434,
             <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
               <CodeBlock
                 lines={SQL_LINES}
-                at={116}
+                at={444}
                 fontSize={18}
                 lineHeight={25}
                 showLineNumbers={false}
@@ -213,30 +213,48 @@ export const QaScene: React.FC = () => {
             "4",
             "ANSWER FROM LEDGER ROWS",
             C.green,
-            136,
+            548,
             <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
               <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint, letterSpacing: 1.2 }}>
                 VALUE (PAISE)
               </div>
+              <div style={{ ...revealStyle(frame, 618, 14) }}>
+                <div
+                  style={{
+                    fontFamily: FONT_MONO,
+                    fontSize: 62,
+                    color: C.accent,
+                    letterSpacing: -2,
+                    lineHeight: 1.1,
+                  }}
+                >
+                  {fmtPaise(answer.value_paise ?? 0)}
+                </div>
+                <div style={{ fontFamily: FONT_MONO, fontSize: 20, color: C.text }}>
+                  {fmtInt(answer.value_paise ?? 0)} paise
+                </div>
+              </div>
               <div
                 style={{
+                  ...revealStyle(frame, 696, 14),
                   fontFamily: FONT_MONO,
-                  fontSize: 62,
-                  color: C.accent,
-                  letterSpacing: -2,
-                  lineHeight: 1.1,
+                  fontSize: 20,
+                  color: C.muted,
+                  marginTop: 6,
                 }}
               >
-                {fmtPaise(answer.value_paise ?? 0)}
-              </div>
-              <div style={{ fontFamily: FONT_MONO, fontSize: 20, color: C.text }}>
-                {fmtInt(answer.value_paise ?? 0)} paise
-              </div>
-              <div style={{ fontFamily: FONT_MONO, fontSize: 20, color: C.muted, marginTop: 6 }}>
                 {plural(answer.count ?? 0, "transfer")}
               </div>
               <div style={{ flex: 1 }} />
-              <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint, lineHeight: 1.45 }}>
+              <div
+                style={{
+                  ...revealStyle(frame, 746, 14),
+                  fontFamily: FONT_MONO,
+                  fontSize: 18,
+                  color: C.faint,
+                  lineHeight: 1.45,
+                }}
+              >
                 transfer_ids
                 <br />
                 <span style={{ color: C.cyan }}>[{(answer.transfer_ids ?? []).join(", ")}]</span>
@@ -247,7 +265,7 @@ export const QaScene: React.FC = () => {
 
         <div
           style={{
-            ...revealStyle(frame, 200, 16),
+            ...revealStyle(frame, 465, 16),
             marginTop: 16,
             height: 46,
             display: "flex",
@@ -278,7 +296,7 @@ export const QaScene: React.FC = () => {
 
         <Panel
           title="INJECTION ATTEMPT · NOTES AND QUESTIONS ARE DATA"
-          style={{ height: 202, marginTop: 12, ...revealStyle(frame, 590, 16) }}
+          style={{ height: 202, marginTop: 12, ...revealStyle(frame, 774, 16) }}
           headerRight={<StatusBadge value={200} />}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 26, padding: "12px 24px", flex: 1 }}>
@@ -299,7 +317,7 @@ export const QaScene: React.FC = () => {
               </div>
             </div>
             <div style={{ flex: "none", color: C.faint, fontSize: 30 }}>→</div>
-            <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ flex: 1, minWidth: 0, ...revealStyle(frame, 930, 14) }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <StatusBadge value="supported: false" color={C.green} />
                 <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.cyan }}>
@@ -321,6 +339,7 @@ export const QaScene: React.FC = () => {
           </div>
           <div
             style={{
+              ...revealStyle(frame, 972, 14),
               borderTop: `1px solid ${C.border}`,
               padding: "8px 24px",
               fontFamily: FONT_MONO,

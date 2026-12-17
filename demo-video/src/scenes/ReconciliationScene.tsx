@@ -11,10 +11,12 @@ import { fmtInt, fmtPaise, isoTime } from "../format";
 import { C, FONT_MONO, FONT_SANS } from "../theme";
 import { sceneFrames } from "../timing";
 
-const SQL_LINES = [
+const SQL_SNAPSHOT = [
   "SET TRANSACTION ISOLATION LEVEL",
   "  REPEATABLE READ;              -- one snapshot",
-  "",
+];
+
+const SQL_LOCK = [
   "SELECT id",
   "FROM job_locks",
   "WHERE job_name = 'nightly_reconciliation'",
@@ -46,18 +48,29 @@ export const ReconciliationScene: React.FC = () => {
         <div style={{ display: "flex", gap: 24, height: 510 }}>
           <Panel
             title="WORKER · NIGHTLY 02:00 UTC"
-            style={{ width: 880, height: 510, ...revealStyle(frame, 6, 16) }}
+            style={{ width: 880, height: 510, ...revealStyle(frame, 18, 16) }}
             headerRight={
               <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint }}>run #{run.run_id}</span>
             }
             bodyStyle={{ padding: 0 }}
           >
             <TerminalBody style={{ display: "flex", flexDirection: "column" }}>
+              <div
+                style={{
+                  ...revealStyle(frame, 48, 14),
+                  marginBottom: 6,
+                  fontFamily: FONT_MONO,
+                  fontSize: 18,
+                  color: C.muted,
+                }}
+              >
+                <span style={{ color: C.accent }}>$</span> worker · nightly reconciliation · cron 02:00 UTC
+              </div>
               <ApiCall
                 method="POST"
                 path="/admin/reconciliation/run"
                 status={demo.reconciliation.run_status_code}
-                at={14}
+                at={218}
                 detail={
                   <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <span>
@@ -67,6 +80,29 @@ export const ReconciliationScene: React.FC = () => {
                   </span>
                 }
               />
+              <div
+                style={{
+                  ...revealStyle(frame, 380, 14),
+                  marginTop: 16,
+                  fontFamily: FONT_MONO,
+                  fontSize: 18,
+                  color: C.faint,
+                }}
+              >
+                # REPEATABLE READ snapshot spans all five checks
+              </div>
+              <div
+                style={{
+                  ...revealStyle(frame, 600, 14),
+                  marginTop: 6,
+                  fontFamily: FONT_MONO,
+                  fontSize: 18,
+                  color: C.faint,
+                }}
+              >
+                # one job_locks row held FOR UPDATE NOWAIT for the whole run
+              </div>
+
               <div style={{ display: "flex", gap: 12, marginTop: 18 }}>
                 {[
                   ["TRANSFERS", report.total_transfers_checked, C.accent],
@@ -76,7 +112,7 @@ export const ReconciliationScene: React.FC = () => {
                   <div
                     key={String(label)}
                     style={{
-                      ...revealStyle(frame, 60 + index * 10, 14),
+                      ...revealStyle(frame, [1158, 1215, 1248][index] ?? 1158, 14),
                       flex: 1,
                       minWidth: 0,
                       border: `1px solid ${C.border}`,
@@ -108,7 +144,7 @@ export const ReconciliationScene: React.FC = () => {
                 <ApiCall
                   method="GET"
                   path={`/admin/reconciliation/runs/${run.run_id}`}
-                  at={96}
+                  at={1272}
                   detail={
                     <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
                       <span>status {report.status}</span>
@@ -120,7 +156,7 @@ export const ReconciliationScene: React.FC = () => {
                   <JsonView
                     compact
                     value={{ issues: report.issues, issues_found: report.issues_found }}
-                    at={108}
+                    at={1288}
                     fontSize={18}
                   />
                 </ApiCall>
@@ -129,7 +165,7 @@ export const ReconciliationScene: React.FC = () => {
               <div style={{ flex: 1 }} />
               <div
                 style={{
-                  ...revealStyle(frame, 140, 14),
+                  ...revealStyle(frame, 1300, 14),
                   borderTop: `1px solid ${C.border}`,
                   paddingTop: 12,
                   display: "flex",
@@ -155,25 +191,29 @@ export const ReconciliationScene: React.FC = () => {
 
           <Panel
             title="HOW IT RUNS"
-            style={{ flex: 1, height: 510, ...revealStyle(frame, 22, 16) }}
+            style={{ flex: 1, height: 510, ...revealStyle(frame, 312, 16) }}
             headerRight={
               <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint }}>app/services/reconciliation.py</span>
             }
           >
             <div style={{ padding: "14px 20px", display: "flex", flexDirection: "column", flex: 1 }}>
               <CodeBlock
-                lines={SQL_LINES}
-                at={34}
+                lines={SQL_SNAPSHOT}
+                at={330}
                 fontSize={19}
                 lineHeight={28}
-                highlights={[
-                  { line: 2, color: C.accent },
-                  { line: 7, color: C.cyan },
-                ]}
+                highlights={[{ line: 2, color: C.accent }]}
+              />
+              <div style={{ height: 14 }} />
+              <CodeBlock
+                lines={SQL_LOCK}
+                at={486}
+                fontSize={19}
+                lineHeight={28}
+                highlights={[{ line: 4, color: C.cyan }]}
               />
               <div
                 style={{
-                  ...revealStyle(frame, 100, 14),
                   display: "flex",
                   flexDirection: "column",
                   gap: 2,
@@ -183,12 +223,13 @@ export const ReconciliationScene: React.FC = () => {
                   color: C.muted,
                 }}
               >
-                <span>
+                <span style={{ ...revealStyle(frame, 350, 14) }}>
                   <span style={{ color: C.accent }}>one snapshot</span> for every check
                 </span>
-                <span>
-                  <span style={{ color: C.cyan }}>one runner</span> at a time · reports problems, never fixes them
+                <span style={{ ...revealStyle(frame, 520, 14) }}>
+                  <span style={{ color: C.cyan }}>one runner</span> at a time
                 </span>
+                <span style={{ ...revealStyle(frame, 1284, 14) }}>reports problems, never fixes them</span>
               </div>
 
               <div style={{ flex: 1 }} />
@@ -201,7 +242,7 @@ export const ReconciliationScene: React.FC = () => {
                   <div
                     key={table}
                     style={{
-                      ...revealStyle(frame, 130 + index * 12, 14),
+                      ...revealStyle(frame, 540 + index * 14, 14),
                       display: "flex",
                       alignItems: "baseline",
                       gap: 12,
@@ -223,7 +264,7 @@ export const ReconciliationScene: React.FC = () => {
 
         <Panel
           title="5 INTEGRITY CHECKS · ONE PASS"
-          style={{ height: 320, marginTop: 18, ...revealStyle(frame, 150, 16) }}
+          style={{ height: 320, marginTop: 18, ...revealStyle(frame, 648, 16) }}
           headerRight={
             <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint }}>
               read-only · same snapshot
@@ -236,7 +277,7 @@ export const ReconciliationScene: React.FC = () => {
                 <div
                   key={check.name}
                   style={{
-                    ...revealStyle(frame, 190 + index * 26, 16),
+                    ...revealStyle(frame, [696, 780, 846, 918, 1008][index] ?? 696, 16),
                     flex: 1,
                     minWidth: 0,
                     border: `1px solid ${C.border}`,
@@ -301,7 +342,7 @@ export const ReconciliationScene: React.FC = () => {
 
             <div
               style={{
-                ...revealStyle(frame, 330, 18),
+                ...revealStyle(frame, 1250, 18),
                 width: 262,
                 flex: "none",
                 borderLeft: `1px solid ${C.border}`,

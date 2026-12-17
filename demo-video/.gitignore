@@ -6,8 +6,6 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 
-# raw voiceover recordings (large)
+# raw voiceover recordings (large); processed clips in public/vo are tracked so
+# `prepare_voiceover.py` and `npm run render` reproduce the final cut from a fresh clone
 vo-source
-
-# processed voiceover audio (personal; regenerate with scripts/prepare_voiceover.py)
-public/vo

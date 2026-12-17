@@ -50,7 +50,7 @@ demo-video/
     timing-table.ts     prints the scene table
   out/                  renders and review stills (ignored)
   vo-source/            raw per-scene recordings (ignored)
-  public/vo/            processed per-scene audio (ignored)
+  public/vo/            processed per-scene audio (tracked, so a fresh clone renders with voiceover)
 ```
 
 ## Where the numbers come from
@@ -71,11 +71,14 @@ a captured value.
 3. Re-render with `npm run render`.
 
 `src/timing.ts` reads the generated clip lengths: a scene becomes
-`max(MIN_SECONDS, clip.seconds + 0.8)` and the total length is recomputed. Every scene is authored
-so all of its content is revealed by `MIN_SECONDS`; a longer narration simply extends the hold, and
-a shorter one (down to the floor) never cuts content. Scenes without a recording keep their default
-length, so the silent render works with zero voiceover files. `Voiceover.tsx` renders nothing until
-clips exist.
+`max(MIN_SECONDS, clip.seconds + 0.8)` and the total length is recomputed. The seven current
+recordings are processed and registered (`4:42.2`, 8466 frames), and the reveal beats inside
+`src/scenes/*Scene.tsx` are synced to the pauses in those recordings. `MIN_SECONDS` equals the
+synced lengths: a longer re-recording extends the scene and holds its last frame; a shorter one
+never cuts a reveal, it just holds longer. If a scene is re-recorded at a different pace, the beat
+frames in that scene file need adjusting again (see `VOICEOVER.md`). Scenes without a recording keep
+their default length, so the silent render still works with zero voiceover files; `Voiceover.tsx`
+renders nothing for missing clips.
 
 `src/voiceoverClips.ts` is generated — do not edit it by hand.
 
@@ -83,5 +86,7 @@ The narration script, per-scene word budgets and recording notes live in [VOICEO
 
 ## Ignored output
 
-`node_modules/`, `out/`, `vo-source/` and `public/vo/` are git-ignored. `out/digital-wallet-demo-silent.mp4`
-and the review stills in `out/stills/` are local deliverables, not source.
+`node_modules/`, `out/` and `vo-source/` are git-ignored. The processed clips in `public/vo/` are
+tracked (about 5 MB) together with `src/voiceoverClips.ts`, so a fresh clone can regenerate the
+timings and re-render the cut with voiceover (`npm run render`). The rendered MP4s and review stills
+in `out/` are local deliverables, not source.

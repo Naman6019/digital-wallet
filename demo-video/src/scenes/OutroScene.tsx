@@ -19,8 +19,8 @@ export const OutroScene: React.FC = () => {
   const frame = useCurrentFrame();
   const duration = sceneFrames("outro");
   const tests = demo.tests;
-  const passed = useReveal(16, 18);
-  const closing = useReveal(370, 20);
+  const passed = useReveal(24, 18);
+  const closing = useReveal(540, 20);
 
   return (
     <SceneShell step="WRAP" kicker="WRAP-UP" duration={duration}>
@@ -55,7 +55,7 @@ export const OutroScene: React.FC = () => {
             </div>
             <div
               style={{
-                ...revealStyle(frame, 46, 16),
+                ...revealStyle(frame, 52, 16),
                 fontFamily: FONT_MONO,
                 fontSize: 24,
                 color: C.text,
@@ -71,7 +71,7 @@ export const OutroScene: React.FC = () => {
 
             <div
               style={{
-                ...revealStyle(frame, 70, 16),
+                ...revealStyle(frame, 74, 16),
                 marginTop: 30,
                 display: "flex",
                 flexDirection: "column",
@@ -83,7 +83,7 @@ export const OutroScene: React.FC = () => {
                 <div
                   key={test}
                   style={{
-                    ...revealStyle(frame, 80 + index * 12, 12),
+                    ...revealStyle(frame, [78, 180, 244, 282][index] ?? 78, 12),
                     display: "flex",
                     alignItems: "center",
                     gap: 10,
@@ -118,7 +118,7 @@ export const OutroScene: React.FC = () => {
 
             <div
               style={{
-                ...revealStyle(frame, 140, 16),
+                ...revealStyle(frame, 300, 16),
                 marginTop: 34,
                 display: "flex",
                 alignItems: "center",
@@ -136,7 +136,7 @@ export const OutroScene: React.FC = () => {
 
           <Panel
             title="BUILD IT YOURSELF"
-            style={{ width: 760, height: 560, ...revealStyle(frame, 30, 18) }}
+            style={{ width: 760, height: 560, ...revealStyle(frame, 284, 18) }}
             tick
           >
             <div style={{ padding: "24px 26px", display: "flex", flexDirection: "column", height: "100%" }}>
@@ -158,26 +158,37 @@ export const OutroScene: React.FC = () => {
 
               <div style={{ height: 1, background: C.border, margin: "22px 0" }} />
 
-              <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint, letterSpacing: 1.6 }}>START</div>
-              <div style={{ fontFamily: FONT_MONO, fontSize: 21, color: C.text, marginTop: 6 }}>
+              <div style={{ ...revealStyle(frame, 324, 14), fontFamily: FONT_MONO, fontSize: 18, color: C.faint, letterSpacing: 1.6 }}>
+                START
+              </div>
+              <div
+                style={{
+                  ...revealStyle(frame, 330, 14),
+                  fontFamily: FONT_MONO,
+                  fontSize: 21,
+                  color: C.text,
+                  marginTop: 6,
+                }}
+              >
                 <span style={{ color: C.accent }}>$</span> docker compose up -d --build
               </div>
 
               <div style={{ height: 1, background: C.border, margin: "22px 0" }} />
 
-              <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint, letterSpacing: 1.6 }}>DOCS</div>
+              <div style={{ ...revealStyle(frame, 402, 14), fontFamily: FONT_MONO, fontSize: 18, color: C.faint, letterSpacing: 1.6 }}>
+                DOCS
+              </div>
               <div style={{ fontFamily: FONT_MONO, fontSize: 19, color: C.cyan, marginTop: 6, lineHeight: 1.5 }}>
-                docs/schema.md
-                <br />
-                docs/isolation.md
-                <br />
-                docs/performance.md
+                <div style={revealStyle(frame, 414, 14)}>docs/schema.md</div>
+                <div style={revealStyle(frame, 441, 14)}>docs/isolation.md</div>
+                <div style={revealStyle(frame, 489, 14)}>docs/performance.md</div>
               </div>
 
               <div style={{ flex: 1 }} />
 
               <div
                 style={{
+                  ...revealStyle(frame, 528, 14),
                   borderTop: `1px solid ${C.border}`,
                   paddingTop: 14,
                   fontFamily: FONT_MONO,

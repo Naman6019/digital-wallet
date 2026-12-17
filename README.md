@@ -39,13 +39,13 @@ The seed script is safe to re-run: users are upserted by deterministic phone, wa
 - **Fraud Rules & LLM Explainer:** [risk.py](app/services/risk.py) & [llm.py](app/services/llm.py)
 - **Safe Statement Q&A:** [statement_qa.py](app/services/statement_qa.py)
 - **Documentation:** [docs/schema.md](docs/schema.md), [docs/isolation.md](docs/isolation.md), [docs/performance.md](docs/performance.md)
-- **Demo Video (Remotion):** [demo-video/](demo-video/) — silent cut `demo-video/out/digital-wallet-demo-silent.mp4` (4:52.6, 1920×1080 @ 30 fps); narration script and record/sync workflow in [demo-video/VOICEOVER.md](demo-video/VOICEOVER.md); commands in [demo-video/README.md](demo-video/README.md)
+- **Demo Video (Remotion):** [demo-video/](demo-video/) — final cut with voiceover `demo-video/out/digital-wallet-demo.mp4` (4:42.2, 1920×1080 @ 30 fps, H.264 + AAC; `npm run render` reproduces it, `npm run render:silent` renders a silent copy); narration script, timing table and re-record/sync workflow in [demo-video/VOICEOVER.md](demo-video/VOICEOVER.md); commands in [demo-video/README.md](demo-video/README.md)
 
 ---
 
 ## Demo Video (Remotion)
 
-The 5-minute walkthrough is a Remotion project in [demo-video/](demo-video/): 7 scenes (intro, transfer, retry, fraud, reconciliation, qa, outro) rendered from the real captured API run in [demo-video/src/data/demo.json](demo-video/src/data/demo.json). Refresh the run with `python demo-video/scripts/capture_demo.py` while the stack is up, then re-render from `demo-video/` with `npm run render:silent` (or `npm run render` once voiceover clips exist in `demo-video/vo-source/` and `python scripts/prepare_voiceover.py` has processed them). `out/`, `node_modules/`, `vo-source/` and `public/vo/` are git-ignored.
+The 5-minute walkthrough is a Remotion project in [demo-video/](demo-video/): 7 scenes (intro, transfer, retry, fraud, reconciliation, qa, outro) rendered from the real captured API run in [demo-video/src/data/demo.json](demo-video/src/data/demo.json), with per-scene voiceover narrated from [demo-video/VOICEOVER.md](demo-video/VOICEOVER.md) (`vo-source/*.m4a` → `prepare_voiceover.py` → `src/voiceoverClips.ts`) and animation beats synced to those recordings. Refresh the run with `python demo-video/scripts/capture_demo.py` while the stack is up, then re-render from `demo-video/` with `npm run render` (voiceover) or `npm run render:silent`. `out/`, `node_modules/`, `vo-source/` and `public/vo/` are git-ignored; the rendered MP4s live locally in `demo-video/out/`.
 
 ---
 

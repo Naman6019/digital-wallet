@@ -6,9 +6,10 @@
  * hold. A scene with no recording falls back to DEFAULT_SECONDS. Scenes are joined with
  * cross-fades that overlap by TRANSITION_FRAMES, so the total length is derived.
  *
- * Every scene is authored so that all of its content is on screen by MIN_SECONDS. A
- * shorter narration (down to MIN_SECONDS) therefore never cuts anything off; a longer
- * narration extends the scene and its finished composition simply holds.
+ * Scene animations are beat-synced to the seven recordings in public/vo (see VOICEOVER.md).
+ * MIN_SECONDS is set to those synced lengths, so a shorter re-recording never cuts off any
+ * reveal (the finished composition simply holds longer); a longer re-recording extends the
+ * scene and its final frame holds until the clip ends.
  */
 import voiceover from "./voiceoverClips.ts";
 
@@ -39,15 +40,18 @@ export const DEFAULT_SECONDS: Record<SceneKey, number> = {
   outro: 20,
 };
 
-/** Floor when a short voiceover clip comes in. All content is revealed by this point. */
+/**
+ * Floor when a shorter voiceover clip comes in. These equal the synced lengths of the seven
+ * recordings (clip + 0.8 s hold): every reveal in each scene lands inside this window.
+ */
 export const MIN_SECONDS: Record<SceneKey, number> = {
-  intro: 30,
-  transfer: 42,
-  retry: 30,
-  fraud: 36,
-  reconciliation: 34,
-  qa: 30,
-  outro: 14,
+  intro: 39.6,
+  transfer: 52.1,
+  retry: 36.7,
+  fraud: 49.1,
+  reconciliation: 46.6,
+  qa: 39.3,
+  outro: 21.2,
 };
 
 /** Picture held after the last spoken word, before the cross-fade to the next scene. */

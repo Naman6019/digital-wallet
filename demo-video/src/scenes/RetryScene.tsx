@@ -27,18 +27,20 @@ export const RetryScene: React.FC = () => {
   const firstStatus = retry.replays[0]?.status_code ?? 201;
   const mismatch = retry.mismatch;
 
+  // Narration sync: key/body 2.4–6.5 s, constraint 6.5–13.5 s, retries 14–23 s,
+  // balance unchanged 23–27 s, mismatch 28–35 s.
   const attempts = [
-    { label: "first attempt", at: 40, code: firstStatus, id: peer.id, note: "fresh key" },
+    { label: "first attempt", at: 456, code: firstStatus, id: peer.id, note: "fresh key" },
     {
       label: "retry · same body",
-      at: 92,
+      at: 556,
       code: retry.replays[0]?.status_code ?? firstStatus,
       id: retry.replays[0]?.body.id ?? peer.id,
       note: "replayed",
     },
     {
       label: "retry · same body",
-      at: 144,
+      at: 624,
       code: retry.replays[1]?.status_code ?? firstStatus,
       id: retry.replays[1]?.body.id ?? peer.id,
       note: "replayed",
@@ -63,13 +65,13 @@ export const RetryScene: React.FC = () => {
             method="POST"
             path="/transfers"
             status={firstStatus}
-            at={12}
+            at={72}
             idempotencyKey={retry.idempotency_key}
             detail={
               <JsonView
                 compact
                 value={retry.request}
-                at={24}
+                at={195}
                 fontSize={20}
                 lineHeight={1.4}
                 style={{ marginTop: 2 }}
@@ -82,7 +84,7 @@ export const RetryScene: React.FC = () => {
           {/* attempts */}
           <Panel
             title="THREE ATTEMPTS · ONE TRANSFER"
-            style={{ width: 980, height: 408, ...revealStyle(frame, 30, 16) }}
+            style={{ width: 980, height: 408, ...revealStyle(frame, 420, 16) }}
             headerRight={
               <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint }}>
                 Idempotency-Key: {retry.idempotency_key.slice(0, 8)}…
@@ -129,7 +131,7 @@ export const RetryScene: React.FC = () => {
 
               <div
                 style={{
-                  ...revealStyle(frame, 196, 16),
+                  ...revealStyle(frame, 702, 16),
                   marginTop: 14,
                   display: "flex",
                   alignItems: "center",
@@ -159,14 +161,14 @@ export const RetryScene: React.FC = () => {
           {/* constraint table */}
           <Panel
             title="HOW THE UNIQUE CONSTRAINT DECIDES"
-            style={{ flex: 1, height: 408, ...revealStyle(frame, 44, 16) }}
+            style={{ flex: 1, height: 408, ...revealStyle(frame, 196, 16) }}
           >
             <div style={{ padding: "8px 22px 0", display: "flex", flexDirection: "column", flex: 1 }}>
               {CONSTRAINT_ROWS.map((row, index) => (
                 <div
                   key={row.condition}
                   style={{
-                    ...revealStyle(frame, 58 + index * 12, 12),
+                    ...revealStyle(frame, 228 + index * 16, 12),
                     display: "flex",
                     alignItems: "center",
                     gap: 12,
@@ -203,7 +205,7 @@ export const RetryScene: React.FC = () => {
               <div style={{ flex: 1 }} />
               <div
                 style={{
-                  ...revealStyle(frame, 130, 14),
+                  ...revealStyle(frame, 372, 14),
                   borderTop: `1px solid ${C.border}`,
                   padding: "12px 0 14px",
                   fontFamily: FONT_MONO,
@@ -223,7 +225,7 @@ export const RetryScene: React.FC = () => {
         {/* mismatch */}
         <Panel
           title="SAME KEY · DIFFERENT AMOUNT"
-          style={{ height: 214, marginTop: 18, ...revealStyle(frame, 500, 16) }}
+          style={{ height: 214, marginTop: 18, ...revealStyle(frame, 846, 16) }}
           headerRight={
             <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.red }}>
               request body fingerprint changed
@@ -268,7 +270,7 @@ export const RetryScene: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ flex: 1, minWidth: 0, ...revealStyle(frame, 948, 14) }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <StatusBadge value={mismatch.status_code} />
                 <span style={{ fontFamily: FONT_MONO, fontSize: 26, color: C.red, letterSpacing: -0.3 }}>
@@ -282,6 +284,7 @@ export const RetryScene: React.FC = () => {
 
             <div
               style={{
+                ...revealStyle(frame, 1014, 14),
                 width: 330,
                 flex: "none",
                 borderLeft: `1px solid ${C.border}`,

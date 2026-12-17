@@ -90,7 +90,7 @@ export const IntroScene: React.FC = () => {
   return (
     <SceneShell step="INTRO" kicker="DOUBLE-ENTRY LEDGER BACKEND" duration={duration}>
       {/* ---------------------------------------------------------- title lockup */}
-      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 0, 142) }}>
+      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 0, 206) }}>
         <div style={{ ...titleReveal, position: "absolute", left: 0, top: 88, width: 1250 }}>
           <div
             style={{
@@ -201,7 +201,7 @@ export const IntroScene: React.FC = () => {
       </div>
 
       {/* ------------------------------------------------------ one command, 3 services */}
-      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 128, 472) }}>
+      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 196, 514) }}>
         <div
           style={{
             fontFamily: FONT_DISPLAY,
@@ -210,7 +210,7 @@ export const IntroScene: React.FC = () => {
             letterSpacing: -1,
             color: C.text,
             marginBottom: 16,
-            ...useReveal(140, 14),
+            ...useReveal(204, 14),
           }}
         >
           One command. Three services.
@@ -218,12 +218,12 @@ export const IntroScene: React.FC = () => {
         <div style={{ display: "flex", gap: 24, flex: 1, minHeight: 0 }}>
           <Panel
             title="ONE COMMAND"
-            style={{ width: 930, height: 742, ...useReveal(150, 18) }}
+            style={{ width: 930, height: 742, ...useReveal(212, 18) }}
             bodyStyle={{ padding: 0 }}
           >
             <TerminalBody style={{ display: "flex", flexDirection: "column" }}>
               <div style={{ marginTop: 2 }}>
-                <ShellLine command="docker compose up -d --build" at={160} />
+                <ShellLine command="docker compose up -d --build" at={242} />
               </div>
               <div style={{ marginTop: 18, display: "flex", flexDirection: "column", gap: 2 }}>
                 {[
@@ -231,7 +231,7 @@ export const IntroScene: React.FC = () => {
                   ["api", "FastAPI :8000", "up", C.green],
                   ["worker", "nightly 02:00 UTC", "up", C.green],
                 ].map(([name, detail, state, color], index) => {
-                  const style = revealStyle(frame, 184 + index * 12, 12);
+                  const style = revealStyle(frame, 300 + index * 14, 12);
                   return (
                     <div
                       key={name}
@@ -255,10 +255,10 @@ export const IntroScene: React.FC = () => {
               </div>
 
               <div style={{ marginTop: 24, borderTop: `1px solid ${C.border}`, paddingTop: 20 }}>
-                <ShellLine command="curl localhost:8000/health" at={250} />
+                <ShellLine command="curl localhost:8000/health" at={400} />
                 <div
                   style={{
-                    ...useReveal(264, 14),
+                    ...useReveal(414, 14),
                     marginTop: 10,
                     display: "flex",
                     alignItems: "flex-start",
@@ -266,14 +266,14 @@ export const IntroScene: React.FC = () => {
                     marginLeft: 24,
                   }}
                 >
-                  <JsonView value={{ status: "ok" }} at={264} fontSize={20} lineHeight={1.5} />
+                  <JsonView value={{ status: "ok" }} at={414} fontSize={20} lineHeight={1.5} />
                   <StatusBadge value={200} />
                 </div>
               </div>
 
               <div
                 style={{
-                  ...useReveal(292, 14),
+                  ...useReveal(440, 14),
                   marginTop: 22,
                   paddingTop: 18,
                   borderTop: `1px solid ${C.border}`,
@@ -293,7 +293,7 @@ export const IntroScene: React.FC = () => {
 
               <div
                 style={{
-                  ...useReveal(286, 14),
+                  ...useReveal(446, 14),
                   marginTop: "auto",
                   paddingTop: 18,
                   borderTop: `1px solid ${C.border}`,
@@ -324,7 +324,7 @@ export const IntroScene: React.FC = () => {
 
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14, minWidth: 0 }}>
             {SERVICE_CARDS.map((card, index) => {
-              const style = revealStyle(frame, 168 + index * 14, 16);
+              const style = revealStyle(frame, [330, 384, 456][index] ?? 330, 16);
               return (
                 <div
                   key={card.index}
@@ -367,7 +367,7 @@ export const IntroScene: React.FC = () => {
       </div>
 
       {/* --------------------------------------------------------- double-entry anatomy */}
-      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 452, 756) }}>
+      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 504, 898) }}>
         <div
           style={{
             fontFamily: FONT_DISPLAY,
@@ -376,7 +376,7 @@ export const IntroScene: React.FC = () => {
             letterSpacing: -1,
             color: C.text,
             marginBottom: 16,
-            ...useReveal(462, 14),
+            ...useReveal(512, 14),
           }}
         >
           Double-entry, in one picture.
@@ -384,7 +384,7 @@ export const IntroScene: React.FC = () => {
 
         <div style={{ height: 110, display: "flex", alignItems: "center" }}>
           <MoneyFlow
-            at={472}
+            at={530}
             nodes={[
               { title: `${asha} · #${ashaWallet.id}`, sub: `wallet · user ${demo.users.asha.id}` },
               { title: `${rahul} · #${rahulWallet.id}`, sub: `wallet · user ${demo.users.rahul.id}` },
@@ -395,7 +395,7 @@ export const IntroScene: React.FC = () => {
 
         <Panel
           title="ledger_entries"
-          style={{ marginTop: 14, height: 256, ...useReveal(488, 16) }}
+          style={{ marginTop: 14, height: 256, ...useReveal(592, 16) }}
           headerRight={
             <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint }}>
               transfer #{peer.id} · {peer.type} · note "{peer.note}"
@@ -420,7 +420,7 @@ export const IntroScene: React.FC = () => {
               <span style={{ width: 170, textAlign: "right" }}>ENTRY</span>
             </div>
             {entries.map((entry, index) => {
-              const style = revealStyle(frame, 498 + index * 14, 12);
+              const style = revealStyle(frame, 660 + index * 36, 12);
               const name = entry.account_id === ashaWallet.id ? asha : entry.account_id === rahulWallet.id ? rahul : "account";
               return (
                 <div
@@ -448,7 +448,7 @@ export const IntroScene: React.FC = () => {
             })}
             <div
               style={{
-                ...useReveal(520, 14),
+                ...useReveal(730, 14),
                 display: "flex",
                 alignItems: "center",
                 fontFamily: FONT_MONO,
@@ -469,7 +469,7 @@ export const IntroScene: React.FC = () => {
 
         <div
           style={{
-            ...useReveal(532, 14),
+            ...useReveal(760, 14),
             marginTop: 14,
             height: 62,
             display: "flex",
@@ -492,7 +492,7 @@ export const IntroScene: React.FC = () => {
           <span style={{ fontSize: 18, color: C.muted }}>the invariant every check defends</span>
         </div>
 
-        <div style={{ ...useReveal(544, 12), marginTop: 12, display: "flex", gap: 10 }}>
+        <div style={{ ...useReveal(800, 12), marginTop: 12, display: "flex", gap: 10 }}>
           {["BIGINT paise", "append-only (DB trigger)", "CHECK balance >= 0", "balanced at COMMIT"].map((chip) => (
             <span
               key={chip}
@@ -511,7 +511,7 @@ export const IntroScene: React.FC = () => {
           ))}
         </div>
 
-        <div style={{ ...useReveal(556, 14), marginTop: 14, display: "flex", alignItems: "center", gap: 0 }}>
+        <div style={{ ...useReveal(840, 14), marginTop: 14, display: "flex", alignItems: "center", gap: 0 }}>
           <SchemaNode table="users" relation="1—N" />
           <SchemaArrow />
           <SchemaNode table="accounts" relation="1—N" />
@@ -529,9 +529,9 @@ export const IntroScene: React.FC = () => {
       </div>
 
       {/* ---------------------------------------------------------------- five flows */}
-      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 734, duration + 40) }}>
+      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 884, duration + 40) }}>
         <div style={{ display: "flex", height: "100%", minWidth: 0 }}>
-          <div style={{ width: 600, flex: "none", paddingRight: 46, ...useReveal(744, 18) }}>
+          <div style={{ width: 600, flex: "none", paddingRight: 46, ...useReveal(892, 18) }}>
             <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.accent, letterSpacing: 3 }}>AGENDA</div>
             <div
               style={{
@@ -559,7 +559,7 @@ export const IntroScene: React.FC = () => {
 
           <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
             {AGENDA.map((row, index) => {
-              const style = revealStyle(frame, 752 + index * 28, 16);
+              const style = revealStyle(frame, [948, 978, 1008, 1044, 1092][index] ?? 948, 16);
               return (
                 <div
                   key={row.n}

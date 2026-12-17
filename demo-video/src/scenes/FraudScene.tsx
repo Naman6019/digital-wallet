@@ -59,18 +59,26 @@ export const FraudScene: React.FC = () => {
   const asha = firstName(demo.users.asha.name);
   const rahul = firstName(demo.users.rahul.name);
 
+  // Narration sync: thresholds intro 0.5–9.3 s, then each rule is highlighted as it is named:
+  // velocity ~9.9 s, amount spike ~16.6 s, new payee ~21.0 s. Hold + release follow at ~28–48 s.
   const cards = [
-    { rule: velocity, color: C.amber, badge: velocity.action },
-    { rule: spikeRule, color: C.amber, badge: spikeRule.action },
-    { rule: newPayee, color: C.cyan, badge: `${newPayee.action} · allow` },
+    { rule: velocity, color: C.amber, badge: velocity.action, revealAt: 72, highlightAt: 297 },
+    { rule: spikeRule, color: C.amber, badge: spikeRule.action, revealAt: 96, highlightAt: 498 },
+    { rule: newPayee, color: C.cyan, badge: `${newPayee.action} · allow`, revealAt: 120, highlightAt: 630 },
   ];
+  const windowText = (seconds: number | null): string =>
+    seconds === null
+      ? "— · first transfer only"
+      : seconds >= 86400
+        ? `${fmtInt(seconds)} s · ${Math.round(seconds / 86400)} days`
+        : `${fmtInt(seconds)} s · ${Math.round(seconds / 60)} min`;
 
   return (
     <SceneShell step="03" kicker="FLAG SUSPICIOUS ACTIVITY" duration={duration}>
       <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 0, duration + 40) }}>
         <div
           style={{
-            ...revealStyle(frame, 4, 14),
+            ...revealStyle(frame, 10, 14),
             fontFamily: FONT_MONO,
             fontSize: 18,
             color: C.faint,
@@ -82,13 +90,14 @@ export const FraudScene: React.FC = () => {
         </div>
 
         <div style={{ display: "flex", gap: 18 }}>
-          {cards.map(({ rule, color, badge }, index) => {
+          {cards.map(({ rule, color, badge, revealAt, highlightAt }) => {
             const label = ruleLabel(rule.rule_code, rule.threshold_value, rule.window_seconds);
             return (
               <div
                 key={rule.rule_code}
                 style={{
-                  ...revealStyle(frame, 10 + index * 12, 16),
+                  ...revealStyle(frame, revealAt, 16),
+                  position: "relative",
                   flex: 1,
                   minWidth: 0,
                   height: 168,
@@ -100,6 +109,16 @@ export const FraudScene: React.FC = () => {
                   flexDirection: "column",
                 }}
               >
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    border: `1px solid ${color}`,
+                    borderRadius: 10,
+                    pointerEvents: "none",
+                    ...revealStyle(frame, highlightAt, 12),
+                  }}
+                />
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <span
                     style={{
@@ -138,10 +157,93 @@ export const FraudScene: React.FC = () => {
           })}
         </div>
 
+        {/* rule config: fills the stage while the three rules are introduced (0.5–27 s) */}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 220, ...phaseStyle(frame, 56, 836, 12, 10) }}>
+          <Panel
+            title="risk_rules · LIVE CONFIG"
+            style={{ height: 380, ...revealStyle(frame, 64, 16) }}
+            headerRight={
+              <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint }}>
+                thresholds stored in the database, not in code
+              </span>
+            }
+          >
+            <div style={{ padding: "12px 22px 14px", display: "flex", flexDirection: "column", flex: 1 }}>
+              <div
+                style={{
+                  display: "flex",
+                  fontFamily: FONT_MONO,
+                  fontSize: 18,
+                  color: C.faint,
+                  letterSpacing: 1.4,
+                  padding: "0 8px 10px",
+                  borderBottom: `1px solid ${C.border}`,
+                }}
+              >
+                <span style={{ width: 340 }}>RULE_CODE</span>
+                <span style={{ width: 210 }}>ACTION</span>
+                <span style={{ width: 200 }}>THRESHOLD_VALUE</span>
+                <span style={{ flex: 1 }}>WINDOW</span>
+                <span style={{ width: 320 }}>BEHAVIOUR</span>
+              </div>
+              {cards.map(({ rule, color, highlightAt }, index) => (
+                <div
+                  key={rule.rule_code}
+                  style={{
+                    ...revealStyle(frame, 72 + index * 24, 14),
+                    position: "relative",
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "17px 8px",
+                    borderBottom: `1px solid ${C.border}`,
+                    fontFamily: FONT_MONO,
+                    fontSize: 22,
+                    minWidth: 0,
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: "3px 0",
+                      background: `${color}12`,
+                      border: `1px solid ${color}66`,
+                      borderRadius: 6,
+                      pointerEvents: "none",
+                      ...revealStyle(frame, highlightAt, 12),
+                    }}
+                  />
+                  <span style={{ width: 340, color: C.text }}>{rule.rule_code}</span>
+                  <span style={{ width: 210 }}>
+                    <StatusBadge value={rule.action === "FLAG" ? "FLAG · allow" : rule.action} color={color} size={18} />
+                  </span>
+                  <span style={{ width: 200, color: C.accent }}>{fmtInt(rule.threshold_value)}</span>
+                  <span style={{ flex: 1, color: C.muted, fontSize: 20 }}>{windowText(rule.window_seconds)}</span>
+                  <span style={{ width: 320, color: C.muted, fontSize: 20 }}>
+                    {rule.action === "FLAG" ? "allow · record flag" : "hold before money moves"}
+                  </span>
+                </div>
+              ))}
+              <div style={{ flex: 1 }} />
+              <div
+                style={{
+                  ...revealStyle(frame, 180, 14),
+                  fontFamily: FONT_MONO,
+                  fontSize: 19,
+                  color: C.muted,
+                  lineHeight: 1.5,
+                }}
+              >
+                <span style={{ color: C.accent }}>evaluated inside the transfer transaction, before commit</span>
+                <span style={{ color: C.faint }}> · enabled rules only</span>
+              </div>
+            </div>
+          </Panel>
+        </div>
+
         <div style={{ display: "flex", gap: 24, marginTop: 18, height: 380 }}>
           <Panel
             title="TWO TRANSFERS · SAME TWO WALLETS"
-            style={{ width: 1040, height: 380, ...revealStyle(frame, 48, 16) }}
+            style={{ width: 1040, height: 380, ...revealStyle(frame, 838, 16) }}
             headerRight={
               <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint }}>
                 {asha} → {rahul} · wallets {baseline.source_account_id} → {baseline.destination_account_id}
@@ -151,7 +253,7 @@ export const FraudScene: React.FC = () => {
             <div style={{ padding: "8px 22px 14px", display: "flex", flexDirection: "column", flex: 1 }}>
               <div
                 style={{
-                  ...revealStyle(frame, 96, 14),
+                  ...revealStyle(frame, 850, 14),
                   display: "flex",
                   alignItems: "center",
                   gap: 16,
@@ -182,7 +284,7 @@ export const FraudScene: React.FC = () => {
 
               <div
                 style={{
-                  ...revealStyle(frame, 124, 14),
+                  ...revealStyle(frame, 936, 14),
                   display: "flex",
                   alignItems: "center",
                   gap: 16,
@@ -211,7 +313,7 @@ export const FraudScene: React.FC = () => {
 
               <div
                 style={{
-                  ...revealStyle(frame, 160, 16),
+                  ...revealStyle(frame, 1002, 16),
                   marginTop: 12,
                   flex: 1,
                   border: `1px solid ${C.amber}44`,
@@ -250,7 +352,7 @@ export const FraudScene: React.FC = () => {
 
           <Panel
             title="RISK QUEUE · GET /admin/risk/queue"
-            style={{ flex: 1, height: 380, ...revealStyle(frame, 62, 16) }}
+            style={{ flex: 1, height: 380, ...revealStyle(frame, 1176, 16) }}
             headerRight={<StatusBadge value={queueItem.transfer_status} />}
           >
             <div style={{ padding: "10px 22px 14px", display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
@@ -262,7 +364,7 @@ export const FraudScene: React.FC = () => {
               <div style={{ height: 1, background: C.border, margin: "2px 0" }} />
               <div
                 style={{
-                  ...revealStyle(frame, 180, 14),
+                  ...revealStyle(frame, 1236, 14),
                   display: "flex",
                   flexDirection: "column",
                   gap: 4,
@@ -290,7 +392,7 @@ export const FraudScene: React.FC = () => {
 
         <Panel
           title={`ADMIN DECISION · POST /admin/risk/${spike.id}/decision`}
-          style={{ height: 226, marginTop: 18, ...revealStyle(frame, 620, 16) }}
+          style={{ height: 226, marginTop: 18, ...revealStyle(frame, 840, 16) }}
           headerRight={
             <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint }}>
               audit log + balances, same transaction
@@ -301,7 +403,7 @@ export const FraudScene: React.FC = () => {
             style={{
               position: "absolute",
               inset: 0,
-              ...phaseStyle(frame, 628, 902, 12, 10),
+              ...phaseStyle(frame, 850, 1326, 12, 10),
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -324,7 +426,7 @@ export const FraudScene: React.FC = () => {
               inset: 0,
               display: "flex",
               flexDirection: "column",
-              ...revealStyle(frame, 900, 16),
+              ...revealStyle(frame, 1320, 16),
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 24, padding: "12px 24px", flex: 1 }}>
@@ -344,6 +446,7 @@ export const FraudScene: React.FC = () => {
 
             <div
               style={{
+                ...revealStyle(frame, 1336, 14),
                 flex: 1,
                 minWidth: 0,
                 borderLeft: `1px solid ${C.border}`,
@@ -364,7 +467,7 @@ export const FraudScene: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ width: 480, flex: "none" }}>
+            <div style={{ ...revealStyle(frame, 1398, 16), width: 480, flex: "none" }}>
               <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint, letterSpacing: 1.5 }}>
                 BALANCES AFTER RELEASE
               </div>
@@ -389,7 +492,7 @@ export const FraudScene: React.FC = () => {
           </div>
           <div
             style={{
-              ...revealStyle(frame, 960, 14),
+              ...revealStyle(frame, 1404, 14),
               borderTop: `1px solid ${C.border}`,
               padding: "8px 24px",
               fontFamily: FONT_MONO,

@@ -105,11 +105,13 @@ export const TransferScene: React.FC = () => {
   const debitSum = entries.filter((e) => e.direction === "DEBIT").reduce((n, e) => n + e.amount, 0);
   const creditSum = entries.filter((e) => e.direction === "CREDIT").reduce((n, e) => n + e.amount, 0);
 
+  // Narration sync: top-up lands at "one lakh paise" (~9.2 s), Asha's drop at "balance drops to..."
+  // (~20 s) and Rahul's rise at "Rahul's rises to..." (~22 s).
   const ashaValue =
-    frame < 238
-      ? countBetween(frame, 0, balances.after_topup.asha, 152, 178)
-      : countBetween(frame, balances.after_topup.asha, balances.after_peer.asha, 238, 262);
-  const rahulValue = countBetween(frame, 0, balances.after_peer.rahul, 238, 262);
+    frame < 566
+      ? countBetween(frame, 0, balances.after_topup.asha, 218, 276)
+      : countBetween(frame, balances.after_topup.asha, balances.after_peer.asha, 566, 600);
+  const rahulValue = countBetween(frame, 0, balances.after_peer.rahul, 660, 702);
 
   const balanceCard = (
     name: string,
@@ -162,7 +164,7 @@ export const TransferScene: React.FC = () => {
   return (
     <SceneShell step="01" kicker="ONE TRANSFER, END TO END" duration={duration}>
       {/* -------------------------------------------------------------- Beat A: API + balances */}
-      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 0, 486) }}>
+      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 0, 752) }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 14 }}>
           <span
             style={{
@@ -199,7 +201,7 @@ export const TransferScene: React.FC = () => {
                 method="POST"
                 path="/users"
                 status={demo.retry.replays[0].status_code}
-                at={16}
+                at={82}
                 detail={
                   <>
                     {asha.name} <span style={{ color: C.faint }}>·</span> id {asha.id}{" "}
@@ -211,7 +213,7 @@ export const TransferScene: React.FC = () => {
                 method="POST"
                 path="/users"
                 status={demo.retry.replays[0].status_code}
-                at={42}
+                at={112}
                 detail={
                   <>
                     {rahul.name} <span style={{ color: C.faint }}>·</span> id {rahul.id}{" "}
@@ -223,7 +225,7 @@ export const TransferScene: React.FC = () => {
                 method="POST"
                 path={`/users/${asha.id}/wallets`}
                 status={demo.retry.replays[0].status_code}
-                at={72}
+                at={152}
                 detail={
                   <>
                     wallet {ashaWallet.id} <span style={{ color: C.faint }}>·</span> {ashaWallet.wallet_type}{" "}
@@ -235,7 +237,7 @@ export const TransferScene: React.FC = () => {
                 method="POST"
                 path={`/users/${rahul.id}/wallets`}
                 status={demo.retry.replays[0].status_code}
-                at={98}
+                at={176}
                 detail={
                   <>
                     wallet {rahulWallet.id} <span style={{ color: C.faint }}>·</span> {rahulWallet.wallet_type}{" "}
@@ -247,7 +249,7 @@ export const TransferScene: React.FC = () => {
                 method="POST"
                 path="/transfers/topup"
                 status={demo.retry.replays[0].status_code}
-                at={134}
+                at={210}
                 detail={
                   <span style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                     <span>
@@ -263,7 +265,7 @@ export const TransferScene: React.FC = () => {
                 method="POST"
                 path="/transfers"
                 status={demo.retry.replays[0].status_code}
-                at={176}
+                at={424}
                 idempotencyKey={demo.transfer.idempotency_key}
                 detail={
                   <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -283,7 +285,7 @@ export const TransferScene: React.FC = () => {
               <div style={{ flex: 1 }} />
               <div
                 style={{
-                  ...revealStyle(frame, 300, 14),
+                  ...revealStyle(frame, 620, 14),
                   borderTop: `1px solid ${C.border}`,
                   paddingTop: 14,
                   display: "flex",
@@ -304,12 +306,12 @@ export const TransferScene: React.FC = () => {
           </Panel>
 
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 16, minWidth: 0 }}>
-            {balanceCard(ashaName, ashaWallet.id, asha.id, ashaValue, balances.after_peer.asha, 24, C.accent)}
-            {balanceCard(rahulName, rahulWallet.id, rahul.id, rahulValue, balances.after_peer.rahul, 54, C.cyan)}
+            {balanceCard(ashaName, ashaWallet.id, asha.id, ashaValue, Math.round(ashaValue), 150, C.accent)}
+            {balanceCard(rahulName, rahulWallet.id, rahul.id, rahulValue, Math.round(rahulValue), 172, C.cyan)}
 
             <div
               style={{
-                ...revealStyle(frame, 286, 16),
+                ...revealStyle(frame, 520, 16),
                 marginTop: "auto",
                 border: `1px solid ${C.border}`,
                 borderRadius: 10,
@@ -329,7 +331,7 @@ export const TransferScene: React.FC = () => {
                 MONEY FLOW · {fmtPaise(topup.amount)} IN, {fmtPaise(peer.amount)} ACROSS
               </div>
               <MoneyFlow
-                at={292}
+                at={540}
                 nodes={[
                   { title: "CASH_IN", sub: "system account", color: C.cyan },
                   { title: `${ashaName} · #${ashaWallet.id}`, sub: `user ${asha.id}`, color: C.accent },
@@ -342,11 +344,116 @@ export const TransferScene: React.FC = () => {
         </div>
       </div>
 
-      {/* -------------------------------------------------------- Beat B: ledger + audit */}
-      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 478, 848) }}>
+      {/* -------------------------------------------------------- Beat C: the code path (narration 25–45 s) */}
+      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 744, 1372) }}>
+        <Panel
+          title="app/services/transfers.py · execute_peer_transfer"
+          style={{ height: 838, ...revealStyle(frame, 752, 16) }}
+          headerRight={
+            <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.muted }}>
+              {ashaWallet.id} → {rahulWallet.id} · {fmtInt(peer.amount)} paise
+            </span>
+          }
+        >
+          <div style={{ display: "flex", gap: 26, padding: "20px 24px", flex: 1, minHeight: 0 }}>
+            <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
+              <CodeBlock
+                lines={CODE_LINES}
+                at={764}
+                fontSize={21}
+                lineHeight={31}
+                highlights={[
+                  { line: 7, color: C.accent, label: "1" },
+                  { line: 13, color: C.amber, label: "3" },
+                  { line: 16, color: C.accent },
+                ]}
+              />
+              <div style={{ flex: 1 }} />
+              <div
+                style={{
+                  ...revealStyle(frame, 1340, 14),
+                  borderTop: `1px solid ${C.border}`,
+                  paddingTop: 14,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 14,
+                  fontFamily: FONT_MONO,
+                  fontSize: 18,
+                  color: C.muted,
+                }}
+              >
+                <span style={{ color: C.accent }}>Read Committed</span>
+                <span style={{ color: C.faint }}>+</span>
+                <span>explicit row locks</span>
+                <span style={{ color: C.faint }}>·</span>
+                <span style={{ color: C.cyan }}>lock order = ascending account_id</span>
+                <div style={{ flex: 1 }} />
+                <span style={{ color: C.faint }}>no lost updates, no deadlocks</span>
+              </div>
+            </div>
+
+            <div style={{ width: 500, flex: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+              <Callout
+                n="1"
+                color={C.accent}
+                title="ALL OR NOTHING"
+                body="Transfer row, both ledger entries and both balances commit together — or none of them do."
+                style={revealStyle(frame, 800, 16)}
+              />
+              <Callout
+                n="2"
+                color={C.cyan}
+                title="LOCK IN ID ORDER"
+                body="Both account rows are locked in ascending id order, so opposite transfers cannot deadlock."
+                style={revealStyle(frame, 852, 16)}
+              />
+              <Callout
+                n="3"
+                color={C.amber}
+                title="RE-CHECK UNDER THE LOCK"
+                body="The balance is re-read after the lock; the insert + DEBIT/CREDIT + UPDATEs happen atomically."
+                style={revealStyle(frame, 1002, 16)}
+              />
+
+              <div
+                style={{
+                  ...revealStyle(frame, 890, 16),
+                  border: `1px solid ${C.cyan}44`,
+                  borderRadius: 8,
+                  background: `${C.cyan}0a`,
+                  padding: "12px 16px",
+                  marginTop: "auto",
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: FONT_MONO,
+                    fontSize: 18,
+                    color: C.cyan,
+                    letterSpacing: 1.6,
+                    marginBottom: 6,
+                  }}
+                >
+                  _lock_accounts_ordered
+                </div>
+                <CodeBlock
+                  lines={LOCK_SQL}
+                  at={898}
+                  fontSize={18}
+                  lineHeight={24}
+                  highlights={[{ line: 4, color: C.cyan, label: "2" }]}
+                />
+              </div>
+            </div>
+          </div>
+        </Panel>
+      </div>
+
+      {/* -------------------------------------------------------- Beat B: ledger + audit (narration 45.5–52 s) */}
+      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 1340, duration + 40) }}>
         <Panel
           title={`TRANSFER #${peer.id} · LEDGER + AUDIT`}
-          style={{ height: 838, ...revealStyle(frame, 488, 16) }}
+          style={{ height: 838, ...revealStyle(frame, 1370, 16) }}
           headerRight={
             <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.faint }}>
               read from GET /transfers/{peer.id}
@@ -365,7 +472,7 @@ export const TransferScene: React.FC = () => {
                   <span
                     key={label}
                     style={{
-                      ...revealStyle(frame, 500 + index * 8, 12),
+                      ...revealStyle(frame, 1380 + index * 6, 12),
                       fontFamily: FONT_MONO,
                       fontSize: 18,
                       color: C.muted,
@@ -410,7 +517,7 @@ export const TransferScene: React.FC = () => {
                   <div
                     key={entry.id}
                     style={{
-                      ...revealStyle(frame, 516 + index * 14, 14),
+                      ...revealStyle(frame, 1392 + index * 18, 14),
                       display: "flex",
                       alignItems: "center",
                       padding: "20px 16px",
@@ -441,7 +548,7 @@ export const TransferScene: React.FC = () => {
                 ))}
                 <div
                   style={{
-                    ...revealStyle(frame, 552, 14),
+                    ...revealStyle(frame, 1426, 14),
                     display: "flex",
                     alignItems: "center",
                     padding: "16px",
@@ -460,7 +567,7 @@ export const TransferScene: React.FC = () => {
 
               <div
                 style={{
-                  ...revealStyle(frame, 570, 14),
+                  ...revealStyle(frame, 1438, 14),
                   marginTop: 22,
                   display: "flex",
                   alignItems: "center",
@@ -477,7 +584,7 @@ export const TransferScene: React.FC = () => {
 
               <div
                 style={{
-                  ...revealStyle(frame, 596, 16),
+                  ...revealStyle(frame, 1430, 16),
                   marginTop: 20,
                   border: `1px solid ${C.border}`,
                   borderRadius: 8,
@@ -517,7 +624,7 @@ export const TransferScene: React.FC = () => {
                   <div
                     key={row.name}
                     style={{
-                      ...revealStyle(frame, 604 + index * 10, 12),
+                      ...revealStyle(frame, 1438 + index * 8, 12),
                       display: "flex",
                       alignItems: "baseline",
                       padding: "12px 16px",
@@ -539,7 +646,7 @@ export const TransferScene: React.FC = () => {
             <div style={{ width: 640, flex: "none", display: "flex", flexDirection: "column", gap: 18 }}>
               <div
                 style={{
-                  ...revealStyle(frame, 506, 16),
+                  ...revealStyle(frame, 1462, 16),
                   border: `1px solid ${C.border}`,
                   borderRadius: 8,
                   background: C.panelAlt,
@@ -584,7 +691,7 @@ export const TransferScene: React.FC = () => {
 
               <div
                 style={{
-                  ...revealStyle(frame, 528, 16),
+                  ...revealStyle(frame, 1404, 16),
                   border: `1px solid ${C.border}`,
                   borderRadius: 8,
                   background: C.panelAlt,
@@ -605,7 +712,7 @@ export const TransferScene: React.FC = () => {
 
               <div
                 style={{
-                  ...revealStyle(frame, 552, 16),
+                  ...revealStyle(frame, 1448, 16),
                   border: `1px solid ${C.border}`,
                   borderRadius: 8,
                   background: C.panelAlt,
@@ -621,111 +728,6 @@ export const TransferScene: React.FC = () => {
                 every status change is a row.
                 <br />
                 every row names who changed it.
-              </div>
-            </div>
-          </div>
-        </Panel>
-      </div>
-
-      {/* ------------------------------------------------------------- Beat C: the code path */}
-      <div style={{ position: "absolute", inset: 0, ...phaseStyle(frame, 840, duration + 40) }}>
-        <Panel
-          title="app/services/transfers.py · execute_peer_transfer"
-          style={{ height: 838, ...revealStyle(frame, 850, 16) }}
-          headerRight={
-            <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: C.muted }}>
-              {ashaWallet.id} → {rahulWallet.id} · {fmtInt(peer.amount)} paise
-            </span>
-          }
-        >
-          <div style={{ display: "flex", gap: 26, padding: "20px 24px", flex: 1, minHeight: 0 }}>
-            <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
-              <CodeBlock
-                lines={CODE_LINES}
-                at={862}
-                fontSize={21}
-                lineHeight={31}
-                highlights={[
-                  { line: 7, color: C.accent, label: "1" },
-                  { line: 13, color: C.amber, label: "3" },
-                  { line: 16, color: C.accent },
-                ]}
-              />
-              <div style={{ flex: 1 }} />
-              <div
-                style={{
-                  ...revealStyle(frame, 980, 14),
-                  borderTop: `1px solid ${C.border}`,
-                  paddingTop: 14,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 14,
-                  fontFamily: FONT_MONO,
-                  fontSize: 18,
-                  color: C.muted,
-                }}
-              >
-                <span style={{ color: C.accent }}>Read Committed</span>
-                <span style={{ color: C.faint }}>+</span>
-                <span>explicit row locks</span>
-                <span style={{ color: C.faint }}>·</span>
-                <span style={{ color: C.cyan }}>lock order = ascending account_id</span>
-                <div style={{ flex: 1 }} />
-                <span style={{ color: C.faint }}>no lost updates, no deadlocks</span>
-              </div>
-            </div>
-
-            <div style={{ width: 500, flex: "none", display: "flex", flexDirection: "column", gap: 12 }}>
-              <Callout
-                n="1"
-                color={C.accent}
-                title="ALL OR NOTHING"
-                body="Transfer row, both ledger entries and both balances commit together — or none of them do."
-                style={revealStyle(frame, 900, 16)}
-              />
-              <Callout
-                n="2"
-                color={C.cyan}
-                title="LOCK IN ID ORDER"
-                body="Both account rows are locked in ascending id order, so opposite transfers cannot deadlock."
-                style={revealStyle(frame, 930, 16)}
-              />
-              <Callout
-                n="3"
-                color={C.amber}
-                title="RE-CHECK UNDER THE LOCK"
-                body="The balance is re-read after the lock; the insert + DEBIT/CREDIT + UPDATEs happen atomically."
-                style={revealStyle(frame, 960, 16)}
-              />
-
-              <div
-                style={{
-                  ...revealStyle(frame, 1000, 16),
-                  border: `1px solid ${C.cyan}44`,
-                  borderRadius: 8,
-                  background: `${C.cyan}0a`,
-                  padding: "12px 16px",
-                  marginTop: "auto",
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: FONT_MONO,
-                    fontSize: 18,
-                    color: C.cyan,
-                    letterSpacing: 1.6,
-                    marginBottom: 6,
-                  }}
-                >
-                  _lock_accounts_ordered
-                </div>
-                <CodeBlock
-                  lines={LOCK_SQL}
-                  at={1010}
-                  fontSize={18}
-                  lineHeight={24}
-                  highlights={[{ line: 4, color: C.cyan, label: "2" }]}
-                />
               </div>
             </div>
           </div>
